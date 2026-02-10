@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Add Student - Student Management System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">
+        <span class="title-icon">➕</span>
+        Add New Student
+    </h2>
+    <a href="{{ url_for('student.index') }}" class="btn btn-secondary">
+        <span class="btn-icon">◀</span>
+        Back to List
+    </a>
+</div>
+
+<div class="form-container">
+    <div class="form-card glass-card">
+        <div class="form-header">
+            <div class="form-icon">🎓</div>
+            <h3>Student Information</h3>
+            <p>Fill in the details to add a new student to the system</p>
+        </div>
+        
+        <form method="POST" action="{{ url_for('student.add_student') }}" class="student-form">
+            <div class="form-group">
+                <label for="name" class="form-label">
+                    <span class="label-icon">👤</span>
+                    Full Name
+                </label>
+                <input 
+                    type="text" 
+                    id="name" 
+                    name="name" 
+                    class="form-input glass-input" 
+                    placeholder="Enter student's full name"
+                    required
+                    autocomplete="off"
+                >
+            </div>
+            
+            <div class="form-group">
+                <label for="email" class="form-label">
+                    <span class="label-icon">📧</span>
+                    Email Address
+                </label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    class="form-input glass-input" 
+                    placeholder="student@example.com"
+                    required
+                    autocomplete="off"
+                >
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="age" class="form-label">
+                        <span class="label-icon">🎂</span>
+                        Age
+                    </label>
+                    <input 
+                        type="number" 
+                        id="age" 
+                        name="age" 
+                        class="form-input glass-input" 
+                        placeholder="18"
+                        min="16"
+                        max="100"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="course" class="form-label">
+                        <span class="label-icon">📚</span>
+                        Course
+                    </label>
+                    <select 
+                        id="course" 
+                        name="course" 
+                        class="form-input glass-input"
+                        required
+                    >
+                        <option value="">Select a course</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Software Engineering">Software Engineering</option>
+                        <option value="Cyber Security">Cyber Security</option>
+                        <option value="Business Administration">Business Administration</option>
+                        <option value="Mechanical Engineering">Mechanical Engineering</option>
+                        <option value="Electrical Engineering">Electrical Engineering</option>
+                        <option value="Civil Engineering">Civil Engineering</option>
+                        <option value="Mathematics">Mathematics</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-large">
+                    <span class="btn-icon">✓</span>
+                    Add Student
+                </button>
+                <a href="{{ url_for('student.index') }}" class="btn btn-secondary btn-large">
+                    <span class="btn-icon">✕</span>
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

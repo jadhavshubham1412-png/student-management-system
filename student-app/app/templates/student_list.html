@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Student List - Student Management System{% endblock %}
+
+{% block content %}
+<div class="page-header-section">
+    <h2 class="page-main-title">Students List</h2>
+    <a href="{{ url_for('student.add_student') }}" class="btn btn-add-primary">
+        <span class="btn-icon">➕</span>
+        Add Student
+    </a>
+</div>
+
+<div class="stats-overview">
+    <div class="stat-box glass-card">
+        <div class="stat-icon-circle">👨‍🎓</div>
+        <div class="stat-info">
+            <h3>{{ students|length }}</h3>
+            <p>Total Students</p>
+        </div>
+    </div>
+    <div class="stat-box glass-card">
+        <div class="stat-icon-circle">📊</div>
+        <div class="stat-info">
+            <h3>{{ students|selectattr('course')|list|length }}</h3>
+            <p>Active Courses</p>
+        </div>
+    </div>
+    <div class="stat-box glass-card">
+        <div class="stat-icon-circle">⭐</div>
+        <div class="stat-info">
+            <h3>100%</h3>
+            <p>Satisfaction</p>
+        </div>
+    </div>
+</div>
+
+{% if students %}
+<div class="table-container glass-card">
+    <table class="student-table">
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Email Address</th>
+                <th>Age</th>
+                <th>Course</th>
+                <th>Enrollment Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr class="table-row" data-student-id="{{ student.id }}">
+                <td>
+                    <span class="name-text">{{ student.name }}</span>
+                </td>
+                <td class="email-cell">{{ student.email }}</td>
+                <td class="age-cell">{{ student.age }} years</td>
+                <td class="course-cell">
+                    <span class="course-badge">{{ student.course }}</span>
+                </td>
+                <td class="date-cell">{{ student.enrollment_date.strftime('%b %d, %Y') if student.enrollment_date else 'N/A' }}</td>
+                <td class="actions-cell">
+                    <div class="action-buttons">
+                        <a href="{{ url_for('student.view_student', student_id=student.id) }}" class="btn-action btn-view" title="View Details">
+                            View
+                        </a>
+                        <a href="{{ url_for('student.edit_student', student_id=student.id) }}" class="btn-action btn-update" title="Edit Student">
+                            Update
+                        </a>
+                        <form method="POST" action="{{ url_for('student.delete_student', student_id=student.id) }}" class="inline-form" onsubmit="return confirmDelete('{{ student.name }}')">
+                            <button type="submit" class="btn-action btn-delete" title="Delete Student">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state-box glass-card">
+    <div class="empty-icon-large">📭</div>
+    <h3>No Students Found</h3>
+    <p>Start by adding your first student to the system.</p>
+    <a href="{{ url_for('student.add_student') }}" class="btn btn-add-primary">
+        <span class="btn-icon">➕</span>
+        Add First Student
+    </a>
+</div>
+{% endif %}
+{% endblock %}

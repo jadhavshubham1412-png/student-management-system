@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}View Student - {{ student.name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">
+        <span class="title-icon">👁️</span>
+        Student Details
+    </h2>
+    <a href="{{ url_for('student.index') }}" class="btn btn-secondary">
+        <span class="btn-icon">◀</span>
+        Back to List
+    </a>
+</div>
+
+<div class="view-container">
+    <div class="profile-card glass-card">
+        <div class="profile-header">
+            <div class="profile-avatar-large">
+                {{ student.name[0]|upper }}
+            </div>
+            <div class="profile-info">
+                <h2 class="profile-name">{{ student.name }}</h2>
+                <p class="profile-email">{{ student.email }}</p>
+                <span class="profile-badge">Student ID: #{{ student.id }}</span>
+            </div>
+        </div>
+        
+        <div class="profile-divider"></div>
+        
+        <div class="profile-details">
+            <div class="detail-row">
+                <div class="detail-card glass-subtle">
+                    <div class="detail-icon">🎂</div>
+                    <div class="detail-content">
+                        <span class="detail-label">Age</span>
+                        <span class="detail-value">{{ student.age }} years old</span>
+                    </div>
+                </div>
+                
+                <div class="detail-card glass-subtle">
+                    <div class="detail-icon">📚</div>
+                    <div class="detail-content">
+                        <span class="detail-label">Course</span>
+                        <span class="detail-value">{{ student.course }}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="detail-row">
+                <div class="detail-card glass-subtle">
+                    <div class="detail-icon">📧</div>
+                    <div class="detail-content">
+                        <span class="detail-label">Email Address</span>
+                        <span class="detail-value">{{ student.email }}</span>
+                    </div>
+                </div>
+                
+                <div class="detail-card glass-subtle">
+                    <div class="detail-icon">📅</div>
+                    <div class="detail-content">
+                        <span class="detail-label">Enrollment Date</span>
+                        <span class="detail-value">{{ student.enrollment_date.strftime('%B %d, %Y') if student.enrollment_date else 'N/A' }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="profile-divider"></div>
+        
+        <div class="profile-actions">
+            <a href="{{ url_for('student.edit_student', student_id=student.id) }}" class="btn btn-update btn-large">
+                <span class="btn-icon">✏️</span>
+                Edit Student
+            </a>
+            <form method="POST" action="{{ url_for('student.delete_student', student_id=student.id) }}" class="delete-form" onsubmit="return confirmDelete('{{ student.name }}')">
+                <button type="submit" class="btn btn-delete btn-large">
+                    <span class="btn-icon">🗑️</span>
+                    Delete Student
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

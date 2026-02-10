@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System - Rainbow Glassmorphism</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-primary: 'Poppins', sans-serif;
+            --font-display: 'Playfair Display', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            overflow-y: scroll;
+            overflow-x: auto;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            min-height: 100vh;
+            background: linear-gradient(135deg, 
+                #667eea 0%, 
+                #764ba2 15%, 
+                #f093fb 30%, 
+                #4facfe 45%,
+                #43e97b 60%,
+                #fa709a 75%,
+                #fee140 90%,
+                #30cfd0 100%);
+            background-size: 400% 400%;
+            animation: rainbowGradient 15s ease infinite;
+            position: relative;
+        }
+
+        @keyframes rainbowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.6;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.6));
+            top: -10%;
+            left: -10%;
+        }
+
+        .orb-2 {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(240, 147, 251, 0.8), rgba(79, 172, 254, 0.6));
+            bottom: -10%;
+            right: -10%;
+            animation-delay: 5s;
+        }
+
+        .orb-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(67, 233, 123, 0.8), rgba(250, 112, 154, 0.6));
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 10s;
+        }
+
+        .orb-4 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(254, 225, 64, 0.7), rgba(48, 207, 208, 0.5));
+            top: 20%;
+            right: 20%;
+            animation-delay: 15s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-30px, 40px) scale(0.9); }
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border-radius: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                0 0 40px rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 12px 48px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5),
+                0 0 60px rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(35px) saturate(200%);
+            -webkit-backdrop-filter: blur(35px) saturate(200%);
+            border-radius: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            font-family: var(--font-display);
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            animation: bounce 2s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .page-header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .page-main-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: white;
+            font-family: var(--font-display);
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-add-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 2rem;
+            border-radius: 14px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 
+                0 6px 24px rgba(102, 126, 234, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            font-family: var(--font-primary);
+            transition: all 0.3s ease;
+        }
+
+        .btn-add-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 8px 32px rgba(102, 126, 234, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-icon {
+            font-size: 1.2rem;
+        }
+
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon-circle {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.3), 
+                rgba(255, 255, 255, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 4px 16px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            animation: rotate 4s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(15deg); }
+        }
+
+        .stat-info h3 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.3rem;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-info p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1rem;
+            font-weight: 500;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .table-container {
+            padding: 0;
+            overflow-x: auto;
+            overflow-y: visible;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        .student-table thead {
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.25), 
+                rgba(255, 255, 255, 0.15));
+            backdrop-filter: blur(10px);
+        }
+
+        .student-table thead tr {
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .student-table th {
+            padding: 1.5rem 1.5rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-right: 1px solid rgba(255, 255, 255, 0.15);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .student-table th:last-child {
+            border-right: none;
+        }
+
+        .student-table tbody tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .student-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.005);
+        }
+
+        .student-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .student-table td {
+            padding: 1.5rem 1.5rem;
+            color: white;
+            font-size: 0.95rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .student-table td:last-child {
+            border-right: none;
+        }
+
+        .name-text {
+            font-weight: 600;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .email-cell {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .age-cell {
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 500;
+        }
+
+        .course-badge {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.25), 
+                rgba(255, 255, 255, 0.15));
+            border-radius: 25px;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .date-cell {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.7rem;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .btn-action {
+            padding: 0.65rem 1.3rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-family: var(--font-primary);
+            display: inline-block;
+            color: white;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            white-space: nowrap;
+        }
+
+        .btn-view {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn-view:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 172, 254, 0.5);
+        }
+
+        .btn-update {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            box-shadow: 0 4px 15px rgba(250, 112, 154, 0.4);
+        }
+
+        .btn-update:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(250, 112, 154, 0.5);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+        }
+
+        .glass-footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border-radius: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            padding: 1.5rem;
+            margin-top: 3rem;
+            text-align: center;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .glass-footer p {
+            color: white;
+            font-size: 0.95rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .glass-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                width: 100%;
+                flex-direction: column;
+            }
+            
+            .page-header-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .page-main-title {
+                font-size: 2rem;
+            }
+            
+            .stats-overview {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .btn-action {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="gradient-orb orb-4"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <div class="container">
+        <header class="glass-header">
+            <h1 class="logo">
+                <span class="logo-icon">🎓</span>
+                <span class="logo-text">Student Portal</span>
+            </h1>
+            <nav class="nav-links">
+                <a href="#" class="nav-link">
+                    <span>📚</span> Dashboard
+                </a>
+                <a href="#" class="nav-link">
+                    <span>➕</span> Add Student
+                </a>
+            </nav>
+        </header>
+
+        <div class="page-header-section">
+            <h2 class="page-main-title">Students List</h2>
+            <button class="btn-add-primary">
+                <span class="btn-icon">➕</span>
+                <span>Add Student</span>
+            </button>
+        </div>
+
+        <div class="stats-overview">
+            <div class="stat-box glass-card">
+                <div class="stat-icon-circle">👨‍🎓</div>
+                <div class="stat-info">
+                    <h3>6</h3>
+                    <p>Total Students</p>
+                </div>
+            </div>
+            <div class="stat-box glass-card">
+                <div class="stat-icon-circle">📊</div>
+                <div class="stat-info">
+                    <h3>6</h3>
+                    <p>Active Courses</p>
+                </div>
+            </div>
+            <div class="stat-box glass-card">
+                <div class="stat-icon-circle">⭐</div>
+                <div class="stat-info">
+                    <h3>100%</h3>
+                    <p>Satisfaction</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container glass-card">
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Email Address</th>
+                        <th>Age</th>
+                        <th>Course</th>
+                        <th>Enrollment Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span class="name-text">Alice Johnson</span>
+                        </td>
+                        <td class="email-cell">alice.johnson@university.edu</td>
+                        <td class="age-cell">20 years</td>
+                        <td class="course-cell">
+                            <span class="course-badge">Computer Science</span>
+                        </td>
+                        <td class="date-cell">Feb 09, 2026</td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="#" class="btn-action btn-view">View</a>
+                                <a href="#" class="btn-action btn-update">Update</a>
+                                <button class="btn-action btn-delete">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="name-text">Bob Smith</span>
+                        </td>
+                        <td class="email-cell">bob.smith@university.edu</td>
+                        <td class="age-cell">22 years</td>
+                        <td class="course-cell">
+                            <span class="course-badge">Data Science</span>
+                        </td>
+                        <td class="date-cell">Feb 09, 2026</td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="#" class="btn-action btn-view">View</a>
+                                <a href="#" class="btn-action btn-update">Update</a>
+                                <button class="btn-action btn-delete">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="name-text">Charlie Brown</span>
+                        </td>
+                        <td class="email-cell">charlie.brown@university.edu</td>
+                        <td class="age-cell">21 years</td>
+                        <td class="course-cell">
+                            <span class="course-badge">Software Engineering</span>
+                        </td>
+                        <td class="date-cell">Feb 09, 2026</td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="#" class="btn-action btn-view">View</a>
+                                <a href="#" class="btn-action btn-update">Update</a>
+                                <button class="btn-action btn-delete">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="name-text">Diana Prince</span>
+                        </td>
+                        <td class="email-cell">diana.prince@university.edu</td>
+                        <td class="age-cell">23 years</td>
+                        <td class="course-cell">
+                            <span class="course-badge">Cyber Security</span>
+                        </td>
+                        <td class="date-cell">Feb 09, 2026</td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="#" class="btn-action btn-view">View</a>
+                                <a href="#" class="btn-action btn-update">Update</a>
+                                <button class="btn-action btn-delete">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="name-text">Ethan Hunt</span>
+                        </td>
+                        <td class="email-cell">ethan.hunt@university.edu</td>
+                        <td class="age-cell">19 years</td>
+                        <td class="course-cell">
+                            <span class="course-badge">Information Technology</span>
+                        </td>
+                        <td class="date-cell">Feb 09, 2026</td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="#" class="btn-action btn-view">View</a>
+                                <a href="#" class="btn-action btn-update">Update</a>
+                                <button class="btn-action btn-delete">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="name-text">Fiona Gallagher</span>
+                        </td>
+                        <td class="email-cell">fiona.gallagher@university.edu</td>
+                        <td class="age-cell">20 years</td>
+                        <td class="course-cell">
+                            <span class="course-badge">Business Administration</span>
+                        </td>
+                        <td class="date-cell">Feb 09, 2026</td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="#" class="btn-action btn-view">View</a>
+                                <a href="#" class="btn-action btn-update">Update</a>
+                                <button class="btn-action btn-delete">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer class="glass-footer">
+            <p>© 2024 Student Management System | Rainbow Glassmorphism Design ✨🌈</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 3 + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

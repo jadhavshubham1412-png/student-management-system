@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System - Table View Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app/static/css/style.css">
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="background-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="stars"></div>
+    </div>
+
+    <!-- Main container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="glass-header">
+            <h1 class="logo">
+                <span class="logo-icon">🎓</span>
+                <span class="logo-text">Student Portal</span>
+            </h1>
+            <nav class="nav-links">
+                <a href="#" class="nav-link">
+                    <span>📚</span> Dashboard
+                </a>
+                <a href="#" class="nav-link">
+                    <span>➕</span> Add Student
+                </a>
+            </nav>
+        </header>
+
+        <!-- Page Header -->
+        <div class="page-header-section">
+            <h2 class="page-main-title">Students List</h2>
+            <button class="btn btn-add-primary">
+                <span class="btn-icon">➕</span>
+                <span>Add Student</span>
+            </button>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-overview">
+            <div class="stat-box glass-card">
+                <div class="stat-icon-circle">👨‍🎓</div>
+                <div class="stat-info">
+                    <h3>6</h3>
+                    <p>Total Students</p>
+                </div>
+            </div>
+            <div class="stat-box glass-card">
+                <div class="stat-icon-circle">📊</div>
+                <div class="stat-info">
+                    <h3>6</h3>
+                    <p>Active Courses</p>
+                </div>
+            </div>
+            <div class="stat-box glass-card">
+                <div class="stat-icon-circle">⭐</div>
+                <div class="stat-info">
+                    <h3>100%</h3>
+                    <p>Satisfaction</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Table -->
+        <div class="table-container glass-card">
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Email Address</th>
+                        <th>Age</th>
+                        <th>Course</th>
+                        <th>Enrollment Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="table-row">
+                        <td>
+                            <div class="student-name-cell">
+                                <div class="table-avatar">A</div>
+                                <span class="name-text">Alice Johnson</span>
+                            </div>
+                        </td>
+                        <td class="email-cell"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0465686d67612a6e6b6c6a776b6a44716a6d726176776d707d2a616071">[email&#160;protected]</a></td>
+                        <td class="age-cell">20 years</td>
+                        <td class="course-cell">
+                            <span class="course-badge">Computer Science</span>
+                        </td>
+                        <td class="date-cell">Feb 09, 2026</td>
+                        <td class="actions-cell">
+                            <div class="action-buttons">
+                                <a href="#" class="btn-action btn-view">View</a>
+                                <a href="#" class="btn-action btn-update">Update</a>
+                                <button class="btn-action btn-delete">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr class="table-row">
+                        <td>
+                            <div class="student-name-cell">
+                                <div class="table-avatar">B</div>
+                                <span class="name-text">Bob Smith</span>
+                            </div>
+                        </td>
+                        <td class="email-cell"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="87e5e8e5a9f4eaeef3efc7f2e9eef1e2f5f4eef3fea9e2e3f2">[email&#160;protected]</a></td>
+                        <td class="age-cell">22 years</td>
+                        <td class="course-cell">
+                            <span class="course-badge">Data Science</span>
+                        </td>
+                        <td class="date-cell">Feb 09, 2026</td>
+                        <td class="actions-cell">
+                            <div class="action-buttons">
+                                <a href="#" class="btn-action btn-view">View</a>
+                                <a href="#" class="btn-action btn-update">Update</a>
+                                <button class="btn-action btn-delete">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr class="table-row">
+                        <td>
+                            <div class="student-name-cell">
+                                <div class="table-avatar">C</div>
+                                <span class="name-text">Charlie Brown</span>
+                            </div>
+                        </td>
+                        <td class="email-cell"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="aac9c2cbd8c6c3cf84c8d8c5ddc4eadfc4c3dccfd8d9c3ded384cfcedf">[email&#160;protected]</a></td>
+                        <td class="age-cell">21 years</td>
+                        <td class="course-cell">
+                            <span class="course-badge">Software Engineering</span>
+                        </td>
+                        <td class="date-cell">Feb 09, 2026</td>
+                        <td class="actions-cell">
+                            <div class="action-buttons">
+                                <a href="#" class="btn-action btn-view">View</a>
+                                <a href="#" class="btn-action btn-update">Update</a>
+                                <button class="btn-action btn-delete">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr class="table-row">
+                        <td>
+                            <div class="student-name-cell">
+                                <div class="table-avatar">D</div>
+                                <span class="name-text">Diana Prince</span>
+                            </div>
+                        </td>
+                        <td class="email-cell"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="63070a020d024d13110a0d000623160d0a150611100a171a4d060716">[email&#160;protected]</a></td>
+                        <td class="age-cell">23 years</td>
+                        <td class="course-cell">
+                            <span class="course-badge">Cyber Security</span>
+                        </td>
+                        <td class="date-cell">Feb 09, 2026</td>
+                        <td class="actions-cell">
+                            <div class="action-buttons">
+                                <a href="#" class="btn-action btn-view">View</a>
+                                <a href="#" class="btn-action btn-update">Update</a>
+                                <button class="btn-action btn-delete">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr class="table-row">
+                        <td>
+                            <div class="student-name-cell">
+                                <div class="table-avatar">E</div>
+                                <span class="name-text">Ethan Hunt</span>
+                            </div>
+                        </td>
+                        <td class="email-cell"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b6d3c2ded7d898dec3d8c2f6c3d8dfc0d3c4c5dfc2cf98d3d2c3">[email&#160;protected]</a></td>
+                        <td class="age-cell">19 years</td>
+                        <td class="course-cell">
+                            <span class="course-badge">Information Technology</span>
+                        </td>
+                        <td class="date-cell">Feb 09, 2026</td>
+                        <td class="actions-cell">
+                            <div class="action-buttons">
+                                <a href="#" class="btn-action btn-view">View</a>
+                                <a href="#" class="btn-action btn-update">Update</a>
+                                <button class="btn-action btn-delete">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr class="table-row">
+                        <td>
+                            <div class="student-name-cell">
+                                <div class="table-avatar">F</div>
+                                <span class="name-text">Fiona Gallagher</span>
+                            </div>
+                        </td>
+                        <td class="email-cell"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9dfbf4f2f3fcb3fafcf1f1fcfaf5f8efdde8f3f4ebf8efeef4e9e4b3f8f9e8">[email&#160;protected]</a></td>
+                        <td class="age-cell">20 years</td>
+                        <td class="course-cell">
+                            <span class="course-badge">Business Administration</span>
+                        </td>
