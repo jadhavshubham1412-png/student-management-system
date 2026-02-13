@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify
-from app.models.student_model import StudentModel
+from models.student_model import StudentModel
 
 student_bp = Blueprint('student', __name__)
 

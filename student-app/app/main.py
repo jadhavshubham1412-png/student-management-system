@@ -1,6 +1,6 @@
 from flask import Flask
-from app.config import Config
-from app.routes.student_routes import student_bp
+from config import Config
+from routes.student_routes import student_bp
 
 def create_app():
     """Application factory pattern"""

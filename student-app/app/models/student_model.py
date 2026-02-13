@@ -1,5 +1,5 @@
 import pymysql
-from app.config import Config
+from config import Config
 
 class StudentModel:
     """Student database operations"""
